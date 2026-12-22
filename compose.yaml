@@ -1,0 +1,31 @@
+# Local demo only: these passwords are not secret, and nothing but the website is published.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: sproutdesk
+      MYSQL_USER: sproutdesk
+      MYSQL_PASSWORD: sproutdesk
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: mysqladmin ping -h 127.0.0.1 -usproutdesk -psproutdesk
+      interval: 3s
+      retries: 30
+
+  api:
+    build: api
+    environment: { DB_HOST: db }
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: web
+    environment:
+      API_URL: http://api
+      DEMO_LOGINS: 'true'
+    ports: ['3000:3000']
+    depends_on: [api]
+
+volumes:
+  db:
