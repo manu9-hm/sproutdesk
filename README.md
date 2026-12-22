@@ -116,3 +116,7 @@ GitHub Actions runs both on every push, using MySQL 8.4, then starts the Docker 
 - The sign-in lock is per email, so a stranger could lock someone out for 15 minutes. A limit by IP address would need the website to pass on the visitor's address.
 - `schema.sql` builds the database from scratch. A live deployment would need step-by-step migrations.
 - Lists are not paginated, which is fine for one centre but not for a chain.
+
+## Author
+
+[@manu9-hm](https://github.com/manu9-hm). Built with help from Claude. Released under the [MIT License](LICENSE).
